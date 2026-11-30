@@ -655,7 +655,9 @@ impl<'a, T: 'a> NodeMut<'a, T> {
         }
 
         let parent = unsafe { self.tree.node_mut(parent_id) };
-        let (first_child_id, last_child_id) = parent.children.unwrap();
+        let (first_child_id, last_child_id) = parent.children else {
+            return;
+        }; 
         if first_child_id == last_child_id {
             parent.children = None;
         } else if first_child_id == self.id {
